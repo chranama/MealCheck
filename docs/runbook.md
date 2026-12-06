@@ -168,12 +168,10 @@ local frontend pointed at a dead API URL. Do not stop the production backend as
 part of this walkthrough. The expected product behavior is a clear unavailable
 state with disabled run actions, not broken report state or misleading health.
 
-### CI Proof Gates
+### Local Proof Gates
 
-GitHub Actions runs `.github/workflows/ci.yml` on pushes to `main`, pull
-requests, and manual dispatch. The workflow is intentionally split into three
-jobs so backend contracts, frontend contracts, and local full-stack behavior can
-fail independently.
+Run these checks locally to validate backend contracts, frontend contracts, and
+local full-stack behavior.
 
 Backend proof gates:
 
@@ -201,12 +199,12 @@ cd ui
 npm run test:e2e:local
 ```
 
-The mocked Playwright job does not require a live Go backend or model provider.
-The local-stack Playwright job starts the real Go backend with memory storage
+The mocked Playwright suite does not require a live Go backend or model provider.
+The local-stack Playwright suite starts the real Go backend with memory storage
 and a fake provider response path, then verifies qualification, run creation,
 artifact redaction, CORS, and status-page behavior.
 
-The workflow uploads Playwright artifacts from `ui/test-results/` and
+Inspect Playwright artifacts in `ui/test-results/` and
 `ui/playwright-report/` when browser checks fail.
 
 ### Release Checks

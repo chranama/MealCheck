@@ -1,7 +1,5 @@
 # MealCheck
 
-[![CI](https://github.com/chranama/MealCheck/actions/workflows/ci.yml/badge.svg)](https://github.com/chranama/MealCheck/actions/workflows/ci.yml)
-
 MealCheck evaluates ingredient-level meal plans against declared user constraints
 and rules derived from versioned public guideline sources. It answers one bounded
 question:
@@ -63,10 +61,9 @@ verification: candidate text may be not a meal plan, too vague, recipe-like but
 undecomposed, outside the one-day contract, eligible, or eligible with
 unresolved items.
 
-## Verified By CI
+## Local Validation
 
-GitHub Actions runs the core CI gates on every push to `main`, pull request,
-and manual dispatch:
+Run the validation checks locally:
 
 - fixture validation with `go run ./cmd/mealcheck fixture-check`
 - backend tests with `go test ./...`
@@ -80,7 +77,7 @@ and manual dispatch:
 
 For a fast technical review, start with:
 
-1. This README for the product boundary, architecture, and CI gates.
+1. This README for the product boundary, architecture, and local validation.
 2. [`docs/current-priorities.md`](docs/current-priorities.md) for implemented
    slices, evaluation results, operating loops, and deferred non-goals.
 3. [`docs/evaluation.md`](docs/evaluation.md) for the P0 normalization and P1
