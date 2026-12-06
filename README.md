@@ -8,18 +8,18 @@ question:
 
 `Does this meal plan violate my constraints or source-backed rules, and what should I fix next?`
 
-In the hosted web deployment, a user submits concise meal-plan text. The
-server-owned local model normalizes the text into a source-linked structured
+In the application workflow, a user submits concise meal-plan text. The
+local model normalizes the text into a source-linked structured
 plan. After the user reviews, corrects if needed, and confirms that plan,
 deterministic code performs the checks and produces the decision.
 
-Current build: v1.0, the baseline for this hosted local-model workflow. Contract
+Current build: v1.0, the baseline for this local-model workflow. Contract
 and schema versions are tracked separately.
 
 
 ## What It Does
 
-- Accepts concise ingredient-level meal-plan text through the hosted
+- Accepts concise ingredient-level meal-plan text through the
   local-model path.
 - Keeps BYOK/custom-provider generation and repair in the configurable backend
   API for local, self-hosted, and debug deployments.
@@ -38,49 +38,29 @@ and schema versions are tracked separately.
 
 ## Current Shape
 
-The repository contains a Vite/React static frontend, a hosted API/worker, a
+The repository contains a Vite/React static frontend, an API/worker, a
 checker core, JSON Schemas, seeded fixtures, a reviewed nutrient catalog, an
 optional FNDDS fallback path, and a local CLI that writes artifact bundles from
-case files. The hosted API can be configured either for the public local-model
-workflow or for local/self-hosted BYOK provider workflows.
+case files. The API supports local-model normalization and configurable BYOK
+provider workflows. Seeded artifacts include a [rendered HTML report](docs/seeded-report.html).
 
-The deployed MVP shape is:
-
-- static frontend on Cloudflare Pages at `https://mealcheck.dev`
-- MacBook-hosted backend exposed through Cloudflare Tunnel at
-  `https://api.mealcheck.dev`
-- private llama.cpp local model service on the MacBook backend
-- hosted live verification through the server-owned local model
-- seeded artifacts preserved in the repository, including
-  [a rendered HTML report](https://chranama.github.io/MealCheck/seeded-report.html)
-  served by GitHub Pages from the
-  [checked-in source file](docs/seeded-report.html)
-- BYOK OpenAI, Anthropic, Gemini, and custom OpenAI-compatible providers
-  preserved for local or self-hosted backend/API deployments, plus debug and
-  regression tests
-- deterministic structured case-file verification preserved in the local CLI
-  and debug path
-
-The Cloudflare Pages frontend is connected
-to the GitHub repository and automatically deploys from `main`.
-
-The hosted website checks one concise ingredient-level day of meals against
+The application checks one concise ingredient-level day of meals against
 declared constraints and source-backed rules. The downloaded repository is the
 deterministic local verifier/debug surface and the self-hostable BYOK/custom
 endpoint surface.
-Hosted local-model runs accept one day only. Semi-structured lines and paragraph
+Local-model runs accept one day only. Semi-structured lines and paragraph
 text are both supported when meals have clear anchors and bounded food spans.
 The backend chunks the day by meal, sends each meal text span plus its numbered
 source items to the small local model, and reattaches deterministic meal
 metadata after source-ID reconciliation. Multi-day plans, recipes, grocery
 lists, and unrelated long prose belong in a local/self-hosted workflow or should
-be split before submission. The public path keeps the small local model on the
+be split before submission. The local-model path keeps the small local model on the
 critical path by requiring it to normalize each meal chunk before deterministic
 checks run.
 
 The tightened product direction adds first-class meal-plan qualification before
 verification: candidate text may be not a meal plan, too vague, recipe-like but
-undecomposed, outside the hosted one-day contract, eligible, or eligible with
+undecomposed, outside the one-day contract, eligible, or eligible with
 unresolved items.
 
 ## Verified By CI
@@ -96,14 +76,11 @@ and manual dispatch:
 - local-stack Playwright workflow against the real Go backend, memory storage,
   and fake provider response
 
-Deployed live checks remain release operations because they depend on the
-production tunnel, hosted local model, and optional external provider paths.
-
 ## Reviewer Path
 
 For a fast technical review, start with:
 
-1. This README for the product boundary, hosted shape, and CI gates.
+1. This README for the product boundary, architecture, and CI gates.
 2. [`docs/current-priorities.md`](docs/current-priorities.md) for implemented
    slices, evaluation results, operating loops, and deferred non-goals.
 3. [`docs/evaluation.md`](docs/evaluation.md) for the P0 normalization and P1
@@ -116,7 +93,7 @@ For a fast technical review, start with:
 6. [`docs/runbook.md`](docs/runbook.md) for local validation, deployment,
    smoke-test, and artifact-inspection workflows.
 
-Trace one hosted local-model run through the repo surfaces: input text becomes a
+Trace one local-model run through the repo surfaces: input text becomes a
 source-linked normalized plan, review actions are retained, deterministic checks
 produce the decision, and completed reports link findings back to source rows
 and guideline references.
